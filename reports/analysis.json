@@ -1,0 +1,43 @@
+{
+  "ap_interval": [
+    0.7727602670538182,
+    0.9169995867141262
+  ],
+  "sensitivity": [
+    {
+      "ratio": 1,
+      "threshold": 0.3,
+      "recall": 0.7794117647058824,
+      "precision": 0.8548387096774194,
+      "test_cost": 24
+    },
+    {
+      "ratio": 2,
+      "threshold": 0.3,
+      "recall": 0.7794117647058824,
+      "precision": 0.8548387096774194,
+      "test_cost": 39
+    },
+    {
+      "ratio": 5,
+      "threshold": 0.3,
+      "recall": 0.7794117647058824,
+      "precision": 0.8548387096774194,
+      "test_cost": 84
+    },
+    {
+      "ratio": 10,
+      "threshold": 0.12,
+      "recall": 0.8823529411764706,
+      "precision": 0.5217391304347826,
+      "test_cost": 135
+    },
+    {
+      "ratio": 20,
+      "threshold": 0.12,
+      "recall": 0.8823529411764706,
+      "precision": 0.5217391304347826,
+      "test_cost": 215
+    }
+  ]
+}

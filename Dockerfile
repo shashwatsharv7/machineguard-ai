@@ -1,4 +1,4 @@
-FROM python:3.10-slim
+FROM python:3.12-slim
 WORKDIR /app
 
 COPY requirements.txt .
@@ -6,7 +6,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app/ app/
 COPY src/ src/
-COPY artifacts/model.joblib artifacts/model.joblib
+# Mount the locally generated bundle at /app/artifacts/benchmark/bundle.joblib.
+# The API still starts without it and reports model_loaded=false.
 
 EXPOSE 8000
 

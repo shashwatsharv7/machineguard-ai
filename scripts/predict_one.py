@@ -1,13 +1,15 @@
+"""Run one local prediction with the selected benchmark model."""
 import sys
 from pathlib import Path
+
 import joblib
 import pandas as pd
-sys.path.append("src")
-from machineguard.features import add_engineered_features
-from machineguard.modeling import ENGINEERED_FEATURE_COLS
 
-MODEL_PATH = Path("artifacts/model.joblib")
-THRESHOLD = 0.3
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from machineguard.features import add_engineered_features
+
+MODEL_PATH = ROOT / "artifacts/benchmark/bundle.joblib"
 
 machine = {
     "Type": "L",
@@ -18,16 +20,18 @@ machine = {
     "Tool wear [min]": 0,
 }
 
-model = joblib.load(MODEL_PATH)
+if not MODEL_PATH.exists():
+    raise SystemExit("Model bundle missing. Run: python scripts/benchmark.py")
+bundle = joblib.load(MODEL_PATH)  # Load only a bundle you generated or trust.
 
 machine_df = pd.DataFrame([machine])
 machine_df = add_engineered_features(machine_df)
 
-X = machine_df[ENGINEERED_FEATURE_COLS]
+X = machine_df[bundle["features"]]
 
-failure_prob = model.predict_proba(X)[:,1][0]
-predicted_failure = int(failure_prob >= THRESHOLD)
+failure_score = float(bundle["model"].predict_proba(X)[0, 1])
+predicted_failure = int(failure_score >= bundle["threshold"])
 
-print("Failure Probability:", round(failure_prob,4))
-print("Predicted failure:", predicted_failure)
-print("Threshold:", THRESHOLD)
+print("Failure score:", round(failure_score, 4))
+print("Alert:", predicted_failure)
+print("Threshold:", bundle["threshold"])

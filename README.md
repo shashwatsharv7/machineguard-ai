@@ -1,16 +1,29 @@
-# MachineGuard AI
+# MachineGuard AI · Predictive maintenance
 
-An applied predictive-maintenance study on the [AI4I 2020 synthetic dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset). Failures are rare (3.4% of records), so an always-healthy prediction looks accurate while missing every failure. This project compares simple and more capable models, then studies how the alert threshold changes missed failures and false alarms.
+**Would you investigate 46 more false alarms to catch seven more failures?** Both rows below come from the same random forest and the same 2,000 test records. The decision threshold is the only difference.
 
-The main question: **does adding two operationally motivated features improve failure ranking, and what alert tradeoff follows from a stated cost assumption?** The answer for one fixed split is in [the experiment report](reports/RESULTS.md). The code also exposes the selected model through a small FastAPI service.
+| Validation assumption | Threshold | Failures caught | Missed | False alarms | Precision |
+|---|---:|---:|---:|---:|---:|
+| Equal penalties | 0.30 | 53 / 68 | 15 | 9 | 85.5% |
+| One miss costs ten false alarms | 0.12 | 60 / 68 | 8 | 55 | 52.2% |
+
+Try a different penalty with just Python 3.12. This reads [the saved report](reports/analysis.json) and compares the two operating points. It never selects a new threshold from the test set.
+
+```bash
+python scripts/compare_alerts.py --penalty 10
+```
+
+On this split, the extra alerts break even when a miss costs 46/7 ≈ 6.57 false alarms. The data are [synthetic](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset). A real threshold decision needs measured costs and validation on new machines.
+
+## Model comparison
+
+Adding process temperature minus air temperature and torque times rotational speed raised test average precision from **0.736 to 0.849**. The [experiment report](reports/RESULTS.md) includes all four classifiers, a bootstrap interval and the precision–recall curve.
 
 ## What the experiment does
 
 The six input measurements are machine type, air and process temperatures, rotational speed, torque and tool wear. `src/machineguard/features.py` adds process-minus-air temperature and torque-times-speed as a load proxy. Identifiers and failure-mode columns are excluded because they would leak information about the target.
 
 `scripts/benchmark.py` uses a fixed stratified 60/20/20 train/validation/test split. It fits a prior-only dummy classifier, logistic regression, a random forest using raw measurements and a forest using the two added features. Validation data selects each model's threshold and the winning model under an illustrative cost: one missed failure counts as ten false alarms. The test split is then used for descriptive comparison. The ratio is a scenario assumption, not a measured maintenance cost.
-
-The engineered-feature forest had the lowest validation cost. On the held-out test split its average precision was **0.849**, recall **0.882**, precision **0.522** and F1 **0.656** at a threshold of **0.12**. That threshold catches 60 of 68 failures and produces 55 false alarms. At a 1:1 cost ratio, validation instead selects threshold 0.30 for the same model: test recall falls to 0.779 while precision rises to 0.855. See the report for the other models, uncertainty estimate and full sensitivity table. Scores are not calibrated failure probabilities.
 
 ## Run locally
 

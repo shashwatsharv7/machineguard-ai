@@ -41,7 +41,7 @@ def main():
         threshold = select_threshold(val['Machine failure'], val_scores, ratio)
         m = metrics(y, scores, threshold)
         cm = m['confusion_matrix']
-        sensitivity.append(dict(ratio=ratio, threshold=threshold, recall=m['recall'], precision=m['precision'], test_cost=cm[0][1]+ratio*cm[1][0]))
+        sensitivity.append(dict(ratio=ratio, threshold=threshold, recall=m['recall'], precision=m['precision'], missed=cm[1][0], false_alarms=cm[0][1], test_cost=cm[0][1]+ratio*cm[1][0]))
     precision, recall, _ = precision_recall_curve(y, scores)
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.plot(recall, precision, label='Engineered forest')

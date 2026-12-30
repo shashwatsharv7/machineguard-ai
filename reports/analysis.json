@@ -9,6 +9,8 @@
       "threshold": 0.3,
       "recall": 0.7794117647058824,
       "precision": 0.8548387096774194,
+      "missed": 15,
+      "false_alarms": 9,
       "test_cost": 24
     },
     {
@@ -16,6 +18,8 @@
       "threshold": 0.3,
       "recall": 0.7794117647058824,
       "precision": 0.8548387096774194,
+      "missed": 15,
+      "false_alarms": 9,
       "test_cost": 39
     },
     {
@@ -23,6 +27,8 @@
       "threshold": 0.3,
       "recall": 0.7794117647058824,
       "precision": 0.8548387096774194,
+      "missed": 15,
+      "false_alarms": 9,
       "test_cost": 84
     },
     {
@@ -30,6 +36,8 @@
       "threshold": 0.12,
       "recall": 0.8823529411764706,
       "precision": 0.5217391304347826,
+      "missed": 8,
+      "false_alarms": 55,
       "test_cost": 135
     },
     {
@@ -37,6 +45,8 @@
       "threshold": 0.12,
       "recall": 0.8823529411764706,
       "precision": 0.5217391304347826,
+      "missed": 8,
+      "false_alarms": 55,
       "test_cost": 215
     }
   ]
